@@ -33,6 +33,9 @@ def _solve_one(tokens, i, N, M):
     stack = [v for v in range(N) if indeg[v] == 0]
     while stack:
         u = stack.pop()
+        if u == N - 1:
+            # All predecessors already relaxed, so dist is final.
+            return ("INF" if dist[u] == _INF else str(dist[u])), i
         du = dist[u]
         if du == _INF:
             for p in range(start[u], start[u + 1]):
