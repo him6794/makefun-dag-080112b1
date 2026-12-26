@@ -22,9 +22,10 @@ def _solve_one(tokens, i, N, M):
     to = [0] * M
     wt = [0] * M
     cur = start[:]
+    _cur = cur; _to = to; _wt = wt
     for u, v, w in zip(us, vs, ws):
-        p = cur[u]; cur[u] = p + 1
-        to[p] = v; wt[p] = w
+        p = _cur[u]; _cur[u] = p + 1
+        _to[p] = v; _wt[p] = w
     dist = [_INF] * N
     dist[0] = 0
     stack = [v for v in range(N) if indeg[v] == 0]
