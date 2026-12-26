@@ -37,16 +37,16 @@ def _solve_one(tokens, i, N, M):
         du = dist[u]
         if du == _INF:
             for p in range(start[u], start[u + 1]):
-                indeg[to[p]] -= 1
-                if indeg[to[p]] == 0:
-                    stack.append(to[p])
+                v = to[p]; d = indeg[v] - 1; indeg[v] = d
+                if d == 0:
+                    stack.append(v)
             continue
         for p in range(start[u], start[u + 1]):
             v = to[p]; nd = du + wt[p]
             if nd < dist[v]:
                 dist[v] = nd
-            indeg[v] -= 1
-            if indeg[v] == 0:
+            d = indeg[v] - 1; indeg[v] = d
+            if d == 0:
                 stack.append(v)
     return "INF" if dist[N - 1] == _INF else str(dist[N - 1]), i
 
