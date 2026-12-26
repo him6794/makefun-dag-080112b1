@@ -1,5 +1,6 @@
 import os
 import sys
+from itertools import accumulate
 
 # Shortest path from 0 to N-1 in a DAG with possibly negative weights:
 # Kahn topological order (stack-based), then one relaxation pass.
@@ -17,11 +18,7 @@ def _solve_one(tokens, i, N, M):
         indeg[v] += 1
     for u in us:
         outdeg[u] += 1
-    start = [0] * (N + 1)
-    s = 0
-    for vtx in range(N):
-        start[vtx] = s
-        s += outdeg[vtx]
+    start = [0] + list(accumulate(outdeg))
     to = [0] * M
     wt = [0] * M
     cur = start[:]
