@@ -28,6 +28,7 @@ def _solve_one(tokens, i, N, M):
         _to[p] = v; _wt[p] = w
     dist = [_INF] * N
     dist[0] = 0
+    _st = start; _to = to; _wt = wt; _dist = dist
     stack = [v for v in range(N) if indeg[v] == 0]
     while stack:
         u = stack.pop()
@@ -36,15 +37,15 @@ def _solve_one(tokens, i, N, M):
             return ("INF" if dist[u] == _INF else str(dist[u])), i
         du = dist[u]
         if du == _INF:
-            for p in range(start[u], start[u + 1]):
-                v = to[p]; d = indeg[v] - 1; indeg[v] = d
+            for p in range(_st[u], _st[u + 1]):
+                v = _to[p]; d = indeg[v] - 1; indeg[v] = d
                 if d == 0:
                     stack.append(v)
             continue
-        for p in range(start[u], start[u + 1]):
-            v = to[p]; nd = du + wt[p]
-            if nd < dist[v]:
-                dist[v] = nd
+        for p in range(_st[u], _st[u + 1]):
+            v = _to[p]; nd = du + _wt[p]
+            if nd < _dist[v]:
+                _dist[v] = nd
             d = indeg[v] - 1; indeg[v] = d
             if d == 0:
                 stack.append(v)
